@@ -100,10 +100,10 @@ def delta(da, na, db, nb):
 COMPS = []  # (group, folder, label, a, a-set, b, b-set, reading)
 NI = 'non-inferior if the lower bound > -2'
 for grp, label, a, na, b, nb, note in [
-        ('Compressed', 'compressed - full', 'compressed', 'test', 'full', 'test', NI),
-        ('Compressed', 'progressive_4_levels - full', 'progressive_4_levels', 'test', 'full', 'test', NI),
-        ('Compressed', 'progressive - full', 'progressive', 'test', 'full', 'test', NI),
-        ('Progressive against one-step compression', 'progressive_4_levels - compressed', 'progressive_4_levels', 'test', 'compressed',
+        ('Offloaded', 'compressed - full', 'compressed', 'test', 'full', 'test', NI),
+        ('Offloaded', 'progressive_4_levels - full', 'progressive_4_levels', 'test', 'full', 'test', NI),
+        ('Offloaded', 'progressive - full', 'progressive', 'test', 'full', 'test', NI),
+        ('Progressive against one-step offloading', 'progressive_4_levels - compressed', 'progressive_4_levels', 'test', 'compressed',
          'test', 'better if the lower bound > 0'),
         ('Text cut without retraining', 'full@compressed - full', 'full', 'test@compressed', 'full', 'test', 'how much is lost')]:
     for f in FOLDERS:

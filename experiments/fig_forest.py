@@ -1,4 +1,4 @@
-"""Fig. 5 (FINAL, English): difference of balanced accuracy against Full, mean with 95% CI.
+"""Wide version of Figure 3: difference of balanced accuracy against Full, mean with 95% CI.
 
 Every value is read from outputs/numbers.tex (keys Rr@<model>|<comparison>|delta/lo/hi); nothing typed by hand.
 Writes outputs/fig_forest.pdf.
@@ -25,9 +25,9 @@ MODELS = [("qwen2.5-0.5b", "Qwen2.5\n0.5B"), ("qwen2.5-1.5b", "Qwen2.5\n1.5B"), 
           ("qwen2.5-3b", "Qwen2.5\n3B"), ("llama-3.2-3b", "Llama-3.2\n3B"), ("phi-3-mini", "Phi-3\nmini")]
 # comparison keys (without the model; the first one present is used), legend name, colour, marker. Phi-3-mini's
 # Compressed + code is compared with Full trained again in the same batch of runs (full_rerun).
-CONFIGS = [(("compressed - full",), "Compressed", rgb(31, 96, 156), "o"),
+CONFIGS = [(("compressed - full",), "Offloaded", rgb(31, 96, 156), "o"),
            (("progressive - full",), "Progressive", rgb(46, 125, 50), "s"),
-           (("compressed_code - full_rerun", "compressed_code - full"), "Compressed + code", rgb(196, 110, 0), "D")]
+           (("compressed_code - full_rerun", "compressed_code - full"), "Offloaded + code", rgb(196, 110, 0), "D")]
 MARGIN = -2.0   # non-inferiority margin used in the paper
 RED = rgb(183, 50, 50)
 
@@ -37,7 +37,8 @@ plt.rcParams.update({
     "pdf.fonttype": 42,
 })
 
-fig, ax = plt.subplots(figsize=(3.45, 2.6))
+# full svmult text width (117 mm = 4.6 in), lower height, legend in one row above the axes
+fig, ax = plt.subplots(figsize=(4.6, 2.15))
 ax.yaxis.grid(True, linestyle="--", color="0.82", linewidth=0.6)
 ax.set_axisbelow(True)
 ax.axhline(0, color="black", linewidth=0.7)
@@ -67,8 +68,8 @@ ax.tick_params(axis="x", length=0)
 handles = [Line2D([], [], color=col, marker=mk, markeredgecolor="black", markeredgewidth=0.5,
                   markersize=4.5 if mk != "D" else 3.8, linewidth=1.3, label=name) for _, name, col, mk in CONFIGS]
 handles.append(Line2D([], [], color=RED, linestyle="--", linewidth=0.9, label="non-inferiority margin (-2)"))
-ax.legend(handles=handles, loc="upper left", fontsize=7, frameon=True, framealpha=1, edgecolor="0.7",
-          handlelength=1.6, borderpad=0.5, labelspacing=0.3, fancybox=False)
+ax.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=4, fontsize=7, frameon=False,
+          handlelength=1.6, borderpad=0.3, columnspacing=1.2, handletextpad=0.5)
 
 fig.tight_layout(pad=0.2)
 out = ROOT / "outputs" / "fig_forest.pdf"

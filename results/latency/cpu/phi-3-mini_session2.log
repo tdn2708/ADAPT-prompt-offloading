@@ -1,0 +1,10 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[tokens] 23 (split, level) cells in 10 s
+[tokens] test full: mean 443.5 sd 17.7 min 405 max 489
+[tokens] test compressed: mean 191.0 sd 13.2 min 160 max 229
+[tokens] test llmlingua2: mean 221.5 sd 15.2 min 181 max 263
+[time] resuming: 851 (repeat, row) already timed
+[time] repeat 1/1 row 900/960 1785 s
+[time] full: tokens 443, forward 30519.0 ± 2597.8 ms, e2e 30521.6 (p50 30939.8, p99 34799.5) ms
+[time] compressed: tokens 191, forward 13676.7 ± 1253.2 ms, e2e 13678.4 (p50 13838.1, p99 16009.7) ms
+saved /kaggle/working/results_59d_latency_cpu/latency/phi-3-mini.json

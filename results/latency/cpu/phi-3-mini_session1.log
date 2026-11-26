@@ -1,0 +1,14 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[tokens] 23 (split, level) cells in 10 s
+[tokens] test full: mean 443.5 sd 17.7 min 405 max 489
+[tokens] test compressed: mean 191.0 sd 13.2 min 160 max 229
+[tokens] test llmlingua2: mean 221.5 sd 15.2 min 181 max 263
+[time] repeat 1/1 row 0/960 46 s
+[time] repeat 1/1 row 100/960 4565 s
+[time] repeat 1/1 row 200/960 9084 s
+[time] repeat 1/1 row 300/960 13592 s
+[time] repeat 1/1 row 400/960 18154 s
+[time] repeat 1/1 row 500/960 22716 s
+[time] repeat 1/1 row 600/960 27240 s
+[time] repeat 1/1 row 700/960 31713 s
+[time] repeat 1/1 row 800/960 36232 s

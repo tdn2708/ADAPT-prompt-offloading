@@ -1,0 +1,42 @@
+[tokens] 43 (split, level) cells in 23 s
+[tokens] test full: mean 429.8 sd 15.0 min 395 max 465
+[tokens] test compressed: mean 201.3 sd 12.4 min 172 max 232
+[tokens] test compressed_code: mean 221.0 sd 12.5 min 192 max 252
+[tokens] test full_code: mean 466.5 sd 15.0 min 432 max 502
+[tokens] test llmlingua2: mean 234.5 sd 14.1 min 198 max 270
+[time] repeat 1/3 row 0/960 0 s
+[time] repeat 1/3 row 100/960 16 s
+[time] repeat 1/3 row 200/960 33 s
+[time] repeat 1/3 row 300/960 49 s
+[time] repeat 1/3 row 400/960 66 s
+[time] repeat 1/3 row 500/960 82 s
+[time] repeat 1/3 row 600/960 99 s
+[time] repeat 1/3 row 700/960 116 s
+[time] repeat 1/3 row 800/960 132 s
+[time] repeat 1/3 row 900/960 149 s
+[time] repeat 2/3 row 0/960 160 s
+[time] repeat 2/3 row 100/960 177 s
+[time] repeat 2/3 row 200/960 194 s
+[time] repeat 2/3 row 300/960 211 s
+[time] repeat 2/3 row 400/960 229 s
+[time] repeat 2/3 row 500/960 246 s
+[time] repeat 2/3 row 600/960 263 s
+[time] repeat 2/3 row 700/960 281 s
+[time] repeat 2/3 row 800/960 298 s
+[time] repeat 2/3 row 900/960 315 s
+[time] repeat 3/3 row 0/960 326 s
+[time] repeat 3/3 row 100/960 343 s
+[time] repeat 3/3 row 200/960 361 s
+[time] repeat 3/3 row 300/960 378 s
+[time] repeat 3/3 row 400/960 395 s
+[time] repeat 3/3 row 500/960 413 s
+[time] repeat 3/3 row 600/960 430 s
+[time] repeat 3/3 row 700/960 448 s
+[time] repeat 3/3 row 800/960 465 s
+[time] repeat 3/3 row 900/960 482 s
+[time] full: tokens 430, forward 43.3 ± 3.7 ms, e2e 45.1 (p50 44.4, p99 54.4) ms
+[time] compressed: tokens 201, forward 36.8 ± 1.9 ms, e2e 38.0 (p50 37.5, p99 47.5) ms
+[time] compressed_code: tokens 221, forward 36.8 ± 1.6 ms, e2e 38.0 (p50 37.6, p99 43.1) ms
+[time] full_code: tokens 466, forward 46.4 ± 3.7 ms, e2e 48.3 (p50 48.0, p99 56.9) ms
+[mem] {'full': {'tokens': 465, 'gb': 0.970548152923584}, 'compressed': {'tokens': 232, 'gb': 0.9432530403137207}, 'compressed_code': {'tokens': 252, 'gb': 0.9450788497924805}, 'full_code': {'tokens': 502, 'gb': 0.9760756492614746}}
+saved /kaggle/working/results_58_latency_gpu/latency/qwen2.5-0.5b.json

@@ -1,0 +1,18 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[tokens] 23 (split, level) cells in 14 s
+[tokens] test full: mean 429.8 sd 15.0 min 395 max 465
+[tokens] test compressed: mean 201.3 sd 12.4 min 172 max 232
+[tokens] test llmlingua2: mean 234.5 sd 14.1 min 198 max 270
+[time] repeat 1/1 row 0/960 4 s
+[time] repeat 1/1 row 100/960 393 s
+[time] repeat 1/1 row 200/960 784 s
+[time] repeat 1/1 row 300/960 1174 s
+[time] repeat 1/1 row 400/960 1576 s
+[time] repeat 1/1 row 500/960 1977 s
+[time] repeat 1/1 row 600/960 2367 s
+[time] repeat 1/1 row 700/960 2759 s
+[time] repeat 1/1 row 800/960 3156 s
+[time] repeat 1/1 row 900/960 3566 s
+[time] full: tokens 430, forward 2663.0 ± 138.2 ms, e2e 2665.3 (p50 2652.9, p99 3086.9) ms
+[time] compressed: tokens 201, forward 1286.2 ± 90.4 ms, e2e 1287.5 (p50 1286.6, p99 1559.8) ms
+saved /kaggle/working/results_59a_latency_cpu/latency/qwen2.5-0.5b.json

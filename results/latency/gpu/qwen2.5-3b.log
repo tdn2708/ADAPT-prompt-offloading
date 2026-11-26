@@ -1,0 +1,42 @@
+[tokens] 43 (split, level) cells in 22 s
+[tokens] test full: mean 429.8 sd 15.0 min 395 max 465
+[tokens] test compressed: mean 201.3 sd 12.4 min 172 max 232
+[tokens] test compressed_code: mean 221.0 sd 12.5 min 192 max 252
+[tokens] test full_code: mean 466.5 sd 15.0 min 432 max 502
+[tokens] test llmlingua2: mean 234.5 sd 14.1 min 198 max 270
+[time] repeat 1/3 row 0/960 1 s
+[time] repeat 1/3 row 100/960 70 s
+[time] repeat 1/3 row 200/960 145 s
+[time] repeat 1/3 row 300/960 220 s
+[time] repeat 1/3 row 400/960 294 s
+[time] repeat 1/3 row 500/960 369 s
+[time] repeat 1/3 row 600/960 443 s
+[time] repeat 1/3 row 700/960 517 s
+[time] repeat 1/3 row 800/960 591 s
+[time] repeat 1/3 row 900/960 666 s
+[time] repeat 2/3 row 0/960 711 s
+[time] repeat 2/3 row 100/960 785 s
+[time] repeat 2/3 row 200/960 859 s
+[time] repeat 2/3 row 300/960 933 s
+[time] repeat 2/3 row 400/960 1007 s
+[time] repeat 2/3 row 500/960 1082 s
+[time] repeat 2/3 row 600/960 1156 s
+[time] repeat 2/3 row 700/960 1230 s
+[time] repeat 2/3 row 800/960 1305 s
+[time] repeat 2/3 row 900/960 1379 s
+[time] repeat 3/3 row 0/960 1424 s
+[time] repeat 3/3 row 100/960 1499 s
+[time] repeat 3/3 row 200/960 1573 s
+[time] repeat 3/3 row 300/960 1648 s
+[time] repeat 3/3 row 400/960 1723 s
+[time] repeat 3/3 row 500/960 1798 s
+[time] repeat 3/3 row 600/960 1873 s
+[time] repeat 3/3 row 700/960 1948 s
+[time] repeat 3/3 row 800/960 2023 s
+[time] repeat 3/3 row 900/960 2099 s
+[time] full: tokens 430, forward 241.6 ± 7.8 ms, e2e 243.7 (p50 244.6, p99 259.9) ms
+[time] compressed: tokens 201, forward 115.1 ± 6.9 ms, e2e 116.5 (p50 117.1, p99 131.3) ms
+[time] compressed_code: tokens 221, forward 122.9 ± 7.2 ms, e2e 124.4 (p50 123.7, p99 140.5) ms
+[time] full_code: tokens 466, forward 255.6 ± 8.6 ms, e2e 257.8 (p50 258.5, p99 275.5) ms
+[mem] {'full': {'tokens': 465, 'gb': 5.825104713439941}, 'compressed': {'tokens': 232, 'gb': 5.783732891082764}, 'compressed_code': {'tokens': 252, 'gb': 5.786513328552246}, 'full_code': {'tokens': 502, 'gb': 5.833087921142578}}
+saved /kaggle/working/results_58_latency_gpu/latency/qwen2.5-3b.json

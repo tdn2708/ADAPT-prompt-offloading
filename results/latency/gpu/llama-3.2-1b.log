@@ -1,0 +1,42 @@
+[tokens] 43 (split, level) cells in 23 s
+[tokens] test full: mean 416.2 sd 13.4 min 386 max 447
+[tokens] test compressed: mean 188.6 sd 10.8 min 163 max 215
+[tokens] test compressed_code: mean 205.6 sd 10.8 min 180 max 232
+[tokens] test full_code: mean 450.1 sd 13.4 min 420 max 481
+[tokens] test llmlingua2: mean 221.5 sd 12.3 min 190 max 253
+[time] repeat 1/3 row 0/960 0 s
+[time] repeat 1/3 row 100/960 28 s
+[time] repeat 1/3 row 200/960 56 s
+[time] repeat 1/3 row 300/960 86 s
+[time] repeat 1/3 row 400/960 117 s
+[time] repeat 1/3 row 500/960 146 s
+[time] repeat 1/3 row 600/960 176 s
+[time] repeat 1/3 row 700/960 206 s
+[time] repeat 1/3 row 800/960 235 s
+[time] repeat 1/3 row 900/960 265 s
+[time] repeat 2/3 row 0/960 283 s
+[time] repeat 2/3 row 100/960 313 s
+[time] repeat 2/3 row 200/960 342 s
+[time] repeat 2/3 row 300/960 372 s
+[time] repeat 2/3 row 400/960 402 s
+[time] repeat 2/3 row 500/960 432 s
+[time] repeat 2/3 row 600/960 462 s
+[time] repeat 2/3 row 700/960 492 s
+[time] repeat 2/3 row 800/960 522 s
+[time] repeat 2/3 row 900/960 552 s
+[time] repeat 3/3 row 0/960 570 s
+[time] repeat 3/3 row 100/960 600 s
+[time] repeat 3/3 row 200/960 630 s
+[time] repeat 3/3 row 300/960 659 s
+[time] repeat 3/3 row 400/960 690 s
+[time] repeat 3/3 row 500/960 720 s
+[time] repeat 3/3 row 600/960 750 s
+[time] repeat 3/3 row 700/960 780 s
+[time] repeat 3/3 row 800/960 810 s
+[time] repeat 3/3 row 900/960 840 s
+[time] full: tokens 416, forward 96.0 ± 4.5 ms, e2e 98.0 (p50 98.1, p99 107.2) ms
+[time] compressed: tokens 189, forward 44.5 ± 3.3 ms, e2e 45.7 (p50 45.7, p99 52.9) ms
+[time] compressed_code: tokens 206, forward 47.0 ± 3.0 ms, e2e 48.3 (p50 48.7, p99 54.6) ms
+[time] full_code: tokens 450, forward 102.1 ± 4.8 ms, e2e 104.2 (p50 104.7, p99 113.6) ms
+[mem] {'full': {'tokens': 447, 'gb': 2.400097370147705}, 'compressed': {'tokens': 215, 'gb': 2.33967924118042}, 'compressed_code': {'tokens': 232, 'gb': 2.3431105613708496}, 'full_code': {'tokens': 481, 'gb': 2.4114127159118652}}
+saved /kaggle/working/results_58_latency_gpu/latency/llama-3.2-1b.json
