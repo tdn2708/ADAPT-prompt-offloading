@@ -1,5 +1,5 @@
 """One run of the compression study: train a LoRA on one prompt level (or a progressive schedule), keep the weights best
-on val, then score every evaluation file once and time the levels at batch 1.
+on val, then score every evaluation file and time the levels at batch 1.
 
     python -m experiments.run --name zero_shot --model Qwen/Qwen2.5-0.5B-Instruct --train none \
         --cross full,no_role_question,no_field_descriptions --bench 50

@@ -467,7 +467,7 @@ def extra_train(argv=None):
     rej = Counter()
     rows = build_buckets(rng, reg, rej, a.name, a.per)
     n = write(out / f'{a.name}.jsonl', rows)
-    man = {'seed': a.seed, 'stream': a.stream, 'per_bucket': a.per, 'rows': n, 'd_already_used': n_before,
+    man = {'seed': a.seed, 'stream': a.stream, 'per_bucket': a.per, 'rows': n, 'd_of_other_files_excluded': n_before,
            'rejected': dict(rej.most_common()), 'recipe': 'build_buckets, as train.jsonl'}
     (out / f'manifest_{a.name}.json').write_text(json.dumps(man, indent=2), encoding='utf-8')
     print(f'[{a.name}] {n} rows; draws rejected {sum(rej.values())}; {n_before} D of other files excluded')

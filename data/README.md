@@ -48,7 +48,11 @@ the model never sees them.
 3. Draw every quantity from its fixed distribution and repeat until the slack falls in the band of the pattern. The
    pattern only decides which draws are kept; it never edits a number.
 4. Compute A by the rules from the rounded numbers. A must match the pattern, and no slack may be below 1%.
-5. Pass one validity check (`adapt/verify.py`) for G, K, D and A. No D is used twice in the whole dataset.
+5. Pass one validity check (`adapt/verify.py`) for G, K, D and A. No D is shared between samples, except within K pairs
+   and G pairs, and in free-form, which reuses K, D and the answer of 204 test rows.
+
+Train, `train_x4`, val and test share the 96 templates, so some request sentences repeat: 2 of the 960 test rows repeat a
+train sentence and 15 repeat a `train_x4` sentence, always with different K and D.
 
 ## Files
 
@@ -56,13 +60,13 @@ the model never sees them.
 |---|---|---|
 | `train.jsonl` | 2,400 | training; 200 rows per (answer, key rule) |
 | `val.jsonl` | 480 | checkpoint selection |
-| `test.jsonl` | 960 | main results, scored once |
+| `test.jsonl` | 960 | main results and the per-rule capability check; not used for training or checkpoint selection |
 | `near_threshold.jsonl` | 480 | near-threshold: the deciding rule is within 5% of its threshold and is the only deciding rule |
 | `d_pairs.jsonl` | 400 | D pairs: 200 pairs with the same G and K, one reading of D crosses the threshold |
 | `k_pairs.jsonl` | 420 | K pairs: 210 pairs with the same G and D, one limit of K changes |
 | `g_pairs.jsonl` | 400 | G pairs: 200 pairs with the same K and D, only the requested object changes (two objects of similar mass, so only the catalog of K decides) |
-| `unseen.jsonl` | 480 | unseen: templates, objects and pick-up places never seen in training |
+| `unseen.jsonl` | 480 | unseen: templates, objects and pick-up places never seen in training; destinations also appear in train |
 | `longer_than_train.jsonl` | 240 | longer than train: catalogs of 8 objects and 16 clearance readings (train has at most 5 and 8) |
 | `free_form.jsonl` | 204 | free-form: test requests reworded freely instead of by the templates (`tools/make_paraphrase.py`; the wordings were written by a large language model) |
-| `llmlingua2.jsonl` | | the full prompt of every test row compressed by LLMLingua-2 (`tools/make_lingua.py`) |
+| `llmlingua2.jsonl` | | the full prompt of every train, val and test row compressed by LLMLingua-2 (`tools/make_lingua.py`) |
 | `train_x4.jsonl` | 9,600 | 4 times the training data, same recipe (audited in `AUDIT_X4.md`) |

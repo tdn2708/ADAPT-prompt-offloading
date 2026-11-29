@@ -37,7 +37,7 @@ Flip margin (smallest relative change of ONE quantity that changes the answer): 
 
 ## 3. Reference points without a language model
 
-Trained on `train.jsonl`, scored once. Balanced accuracy (%); pair files: also the share of pairs with both rows right.
+Trained on `train.jsonl`. Balanced accuracy (%); pair files: also the share of pairs with both rows right.
 
 | Reference | test | near_threshold | d_pairs | k_pairs | g_pairs | unseen | longer_than_train |
 |---|---|---|---|---|---|---|---|

@@ -2,7 +2,7 @@
 
     python -m experiments.report [--data data]
 
-Reference points, all trained on train.jsonl and scored once on every evaluation file (balanced accuracy; pair files
+Reference points, all trained on train.jsonl and scored on every evaluation file (balanced accuracy; pair files
 also: share of pairs with both rows right):
     majority          always the majority answer of train
     object only       the majority answer of train for the requested object (does the object give the answer away?)
@@ -108,7 +108,7 @@ L += [f"Flip margin (smallest relative change of ONE quantity that changes the a
 
 # ---- reference points -------------------------------------------------------------------------------------------------
 L += ['## 3. Reference points without a language model', '',
-      'Trained on `train.jsonl`, scored once. Balanced accuracy (%); pair files: also the share of pairs with both rows right.', '',
+      'Trained on `train.jsonl`. Balanced accuracy (%); pair files: also the share of pairs with both rows right.', '',
       '| Reference | ' + ' | '.join(EVAL) + ' |', '|---|' + '---|' * len(EVAL)]
 for name, P in preds.items():
     cells = []

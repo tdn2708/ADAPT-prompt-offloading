@@ -27,8 +27,9 @@ Round 4:
     compressed_code   compressed plus the two computed lines of full_code as 'key: value': the proposed system,
                       compressed prompt and the aggregates computed by code, still one token
     llmlingua2        the full user text compressed at run time by LLMLingua-2 to about the length of compressed, read
-                      from data/llmlingua2.jsonl (tools/make_lingua.py); test, train and val rows (configuration
-                      llmlingua2 trains on it)
+                      from data/llmlingua2.jsonl (tools/make_lingua.py), which covers train, val and test; the
+                      configuration llmlingua2 trains on the train rows, val selects the checkpoint and test is
+                      only scored
 """
 
 import json

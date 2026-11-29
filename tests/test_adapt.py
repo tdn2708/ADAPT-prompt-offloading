@@ -200,7 +200,31 @@ def test_round4_level_and_paraphrases():
         assert all(r['G'][k] in r['G']['text'] for k in ('object', 'from', 'to'))
         assert (r['K'], r['D'], r['A']) == (src['K'], src['D'], src['A'])
         assert verify(dict(r, G=src['G'])) is None             # free-form wording is not a template by design; the rest checks
-    # the LLMLingua-2 prompts cover test, train and val (llmlingua2 trains on them), one line per row
+    # the LLMLingua-2 prompts cover train, val and test, one line per row; llmlingua2 trains on the train rows, val
+    # selects the checkpoint and test is only scored
     lingua = [json.loads(l)['id'] for l in open(ROOT / 'data' / 'llmlingua2.jsonl', encoding='utf-8')]
     rows = {s: [json.loads(l)['id'] for l in open(ROOT / 'data' / f'{s}.jsonl', encoding='utf-8')] for s in ('test', 'train', 'val')}
     assert len(lingua) == len(set(lingua)) and set(lingua) == {i for ids in rows.values() for i in ids}
+
+
+def test_capability_check_uses_rows_that_violate_one_rule():
+    """A row counts only for the rule it violates alone, over all seeds, and exactly 90% is inside the ceiling."""
+    from experiments.capability_check import below, detect
+    rows = {'a': {'A': {'violated': ['payload']}}, 'b': {'A': {'violated': ['payload', 'battery']}},
+            'c': {'A': {'violated': []}}, 'd': {'A': {'violated': ['battery']}}}
+    seeds = [{'a': False, 'b': False, 'c': True, 'd': True}, {'a': True, 'b': False, 'c': False, 'd': True}]
+    found = detect(rows, seeds)
+    assert found['payload'] == (1, 2) and found['battery'] == (0, 2) and found['clearance'] == (0, 0)
+    assert below({'payload': (9, 10), 'battery': (89, 100), 'clearance': (0, 0)}) == ['battery']
+
+
+def test_capability_check_gives_the_same_choice_on_every_set():
+    """The run files in results/ give the same rules below 90% on test and on the three sets that share no row with it."""
+    from experiments.capability_check import COMBINATIONS, MODELS, SETS, check, shared_with_test
+    assert SETS == ['test', 'near_threshold', 'unseen', 'longer_than_train']
+    table = check()
+    assert list(table) == MODELS and len(MODELS) == 7
+    for model, sets in table.items():
+        assert [set(b) for _, b in sets.values()] == [set(sets['test'][1])] * 4
+        assert set(COMBINATIONS) <= set(sets['test'][1]), model
+    assert shared_with_test() == {'near_threshold': 0, 'unseen': 0, 'longer_than_train': 0}

@@ -1,7 +1,7 @@
-# Offloading robot decision prompts by information source (ADAPT)
+# ADAPT: Capability-Aware Prompt Offloading
 
-Code, data and run files for the paper *Offloading Robot Decision Prompts by Information Source with the ADAPT
-Architecture for Small Language Models* (under review).
+Code, data and run files for the paper *ADAPT: Capability-Aware Prompt Offloading for Efficient Robotic Decision-Making
+with Small Language Models* (under review).
 
 A small language model (SLM) on a robot decides whether a pick-and-place request can be carried out. The ADAPT
 architecture splits the information of one decision by its source and by how often it changes: the **user goal** (G),
@@ -15,6 +15,10 @@ prompt offloading framework follows from that split, with three offloading rules
    handles (at least 90% of the violations detected); a combination outside that ceiling (the narrowest clearance along
    a route, the battery a route needs) is precomputed by code as one number, and the model still compares it with the
    limit.
+
+The check uses the Full runs and, for each rule, the test samples that violate only that rule. Repeating it on the
+near-threshold, unseen and longer than train sets, which share no sample with test, gives the same choice for every
+model (`python -m experiments.capability_check`). No test sample is used for training or checkpoint selection.
 
 The proposed system is **Offloaded + code**: the offloaded prompt plus the 2 precomputed values.
 
@@ -32,6 +36,7 @@ experiments/
   run.py                  fine-tune (LoRA) and score one configuration
   run_cot.py              the same for step-by-step answers
   run_extract.py          the "Object naming" baseline (the model names the object, code checks the rules)
+  capability_check.py     the per-rule capability check on test and on 3 other sets (printed)
   bench_latency.py        decision time and prompt length on every test row -> results/latency/
   audit.py, audit_x4.py   independent audit of the data             -> data/AUDIT*.md
   report.py               data statistics, reference points without a language model -> data/REPORT.md
@@ -42,7 +47,7 @@ experiments/
   fig_map.py              Figure 4 of the paper (violation detection per rule)  -> outputs/fig_map.pdf
   fig_forest.py           the same comparison as Figure 3 in a wide layout      -> outputs/fig_forest.pdf
 tools/
-  make_lingua.py          LLMLingua-2 compression of the test prompts -> data/llmlingua2.jsonl
+  make_lingua.py          LLMLingua-2 compression of the train, val and test prompts -> data/llmlingua2.jsonl
   make_paraphrase.py      the free-form requests                      -> data/free_form.jsonl
   rename_to_paper_names.py  the renaming of the run files (see the last section)
 tests/                    python -m pytest -q
@@ -83,6 +88,7 @@ python -m experiments.report
 python -m experiments.prompt_tokens                  # needs the Qwen2.5 and Phi-3 tokenizers
 python -m experiments.export_dashboard
 python -m experiments.paper_numbers                  # every number of the paper from results/ and data/
+python -m experiments.capability_check                # the per-rule capability check on 4 sets
 python experiments/fig_forest_col.py
 python experiments/fig_map.py
 ```
