@@ -1,4 +1,4 @@
-"""Wide version of Figure 3: difference of balanced accuracy against Full, mean with 95% CI.
+"""Earlier wide layout of Figure 3: difference of balanced accuracy against Full, mean with 95% CI.
 
 Every value is read from outputs/numbers.tex (keys Rr@<model>|<comparison>|delta/lo/hi); nothing typed by hand.
 Writes outputs/fig_forest.pdf.

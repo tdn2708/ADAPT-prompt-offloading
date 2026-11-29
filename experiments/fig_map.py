@@ -1,4 +1,4 @@
-"""Figure 4 of the paper: violation detection rate (%) per rule, mean over the seeds.
+"""Earlier layout of Figure 4: violation detection rate (%) per rule, mean over the seeds.
 
 Horizontal layout (117 mm wide): rows are the 6 rules, columns are the
 models, grouped in 3 blocks (SLM alone, combinations precomputed by code, SLM reasons step by step).
