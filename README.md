@@ -1,9 +1,9 @@
-# ADAPT: Capability-Aware Prompt Offloading
+# iADAPT 1.0: Information-Aware Prompt Offloading
 
-Code, data and run files for the paper *ADAPT: Capability-Aware Prompt Offloading for Efficient Robotic Decision-Making
-with Small Language Models* (under review).
+Code, data and run files for the paper *iADAPT 1.0: Information-Aware Prompt Offloading for Small Language Models in
+Robotic Decision-Making* (under review).
 
-A small language model (SLM) on a robot decides whether a pick-and-place request can be carried out. The ADAPT
+A small language model (SLM) on a robot decides whether a pick-and-place request can be carried out. The iADAPT 1.0
 architecture splits the information of one decision by its source and by how often it changes: the **user goal** (G),
 the **prior world knowledge** (K), the **dynamic environmental data** from the sensors (D) and the **action** (A). The
 prompt offloading framework follows from that split, with three offloading rules:
