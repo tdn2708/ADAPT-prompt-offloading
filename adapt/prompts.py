@@ -67,7 +67,7 @@ def _v(x):
 
 def user_lines(row, level):
     """The lines of the user text, each tagged with its source: I (role, task, question), G, D, C (precomputed by
-    code) or K. user_text joins them; Prompter.segment_tokens counts the tokens of each source (Fig. 4)."""
+    code) or K. user_text joins them; Prompter.segment_tokens counts the tokens of each source (Fig. 3)."""
     G, K, D = row['G'], row['K'], row['D']
     out = []
     if level in ('full', 'full_code'):

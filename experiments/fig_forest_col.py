@@ -1,4 +1,4 @@
-"""Earlier narrow layout of Figure 3: the forest plot of experiments/fig_forest.py redrawn at one column
+"""Earlier narrow layout of Figure 4: the forest plot of experiments/fig_forest.py redrawn at one column
 width (3.33 in), with the same data, markers, colours and font sizes (7-8 pt). The legend takes 2 rows instead of 1.
 
 Every value is read from outputs/numbers.tex (keys Rr@<model>|<comparison>|delta/lo/hi); nothing typed by hand.

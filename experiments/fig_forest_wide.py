@@ -1,9 +1,9 @@
-"""Figure 3 of the paper: the forest plot of experiments/fig_forest_col.py redrawn at
+"""Figure 4 of the paper: the forest plot of experiments/fig_forest_col.py redrawn at
 the full text width (395.8225 pt), with the same data, markers and colours, in the paper's font (Linux Libertine) at
 8 pt. The legend takes 1 row.
 
 Every value is read from outputs/numbers.tex (keys Rr@<model>|<comparison>|delta/lo/hi); nothing typed by hand.
-Writes outputs/fig_forest_wide.pdf (Figure 3 of the paper).
+Writes outputs/fig_forest_wide.pdf (Figure 4 of the paper).
 Run: python experiments/fig_forest_wide.py
 """
 import re

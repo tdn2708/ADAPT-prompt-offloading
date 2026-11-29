@@ -1,9 +1,9 @@
-"""Figure 4 of the paper: violation detection rate (%) per rule, mean over the seeds.
+"""Figure 5 of the paper: violation detection rate (%) per rule, mean over the seeds.
 
 The heatmap of experiments/fig_map.py redrawn at the full text width (395.8225 TeX pt), with the same data, layout and
 colours, in the paper's font (Linux Libertine): labels 8 pt, second lines and cell numbers 7 pt.
 Every value is read from outputs/numbers.tex (Rr@ keys); nothing typed by hand.
-Writes outputs/fig_map_wide.pdf (Figure 4 of the paper).
+Writes outputs/fig_map_wide.pdf (Figure 5 of the paper).
 Run: python experiments/fig_map_wide.py
 The layout is in points (1 data unit = 1 bp).
 """

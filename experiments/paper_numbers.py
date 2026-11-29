@@ -117,7 +117,7 @@ try:
     for lv in ('full_code', 'compressed_code'):          # the prompts of Full + code and of the proposed system
         put(f'tok|Qwen|{lv}', sum(P.n_tokens(r, lv) for r in _test) / len(_test), 0)
     put('ex|tokens|compressed_code', P.n_tokens(ex, 'compressed_code'), 0)
-    # Fig. 4 bars: tokens of each source of the example prompt, e.g. ex|seg|full|D (role = the first I lines,
+    # Fig. 3 bars: tokens of each source of the example prompt, e.g. ex|seg|full|D (role = the first I lines,
     # question = the last I lines, code = the precomputed lines, template = chat template and answer prefix)
     for lv in LEVELS + ['compressed_code']:
         seen = set()
@@ -401,7 +401,7 @@ put(f'{PHI}|compressed_code - progressive|hi', hi)
 
 
 def _seed_deltas(key, pat_a, pat_b):
-    """test balanced accuracy of a minus b for every seed run in both (same seed, same rows): key|s<seed> (Fig. 5 dots)."""
+    """test balanced accuracy of a minus b for every seed run in both (same seed, same rows): key|s<seed>."""
     b = {d['seed']: d['results']['test']['balanced'] for d in _files(pat_b)}
     for d in _files(pat_a):
         if d['seed'] in b:

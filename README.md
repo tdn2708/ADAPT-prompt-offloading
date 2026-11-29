@@ -43,9 +43,9 @@ experiments/
   prompt_tokens.py        tokens per prompt level                    -> data/PROMPTS.md
   export_dashboard.py     tables from the run files                  -> results/dashboard/*.json
   paper_numbers.py        every number of the paper                  -> outputs/numbers.tex
-  fig_forest_wide.py      Figure 3 of the paper (accuracy against Full, 95% CI) -> outputs/fig_forest_wide.pdf
-  fig_map_wide.py         Figure 4 of the paper (violation detection per rule)  -> outputs/fig_map_wide.pdf
-  fig_forest.py, fig_forest_col.py, fig_map.py   earlier layouts of Figures 3 and 4 (same values)
+  fig_forest_wide.py      Figure 4 of the paper (accuracy against Full, 95% CI) -> outputs/fig_forest_wide.pdf
+  fig_map_wide.py         Figure 5 of the paper (violation detection per rule)  -> outputs/fig_map_wide.pdf
+  fig_forest.py, fig_forest_col.py, fig_map.py   earlier layouts of Figures 4 and 5 (same values)
 tools/
   make_lingua.py          LLMLingua-2 compression of the train, val and test prompts -> data/llmlingua2.jsonl
   make_paraphrase.py      the free-form requests                      -> data/free_form.jsonl
@@ -89,8 +89,8 @@ python -m experiments.prompt_tokens                  # needs the Qwen2.5 and Phi
 python -m experiments.export_dashboard
 python -m experiments.paper_numbers                  # every number of the paper from results/ and data/
 python -m experiments.capability_check                # the per-rule capability check on 4 sets
-python experiments/fig_forest_wide.py                # Figure 3; uses the font Linux Libertine O if installed
-python experiments/fig_map_wide.py                    # Figure 4; uses the font Linux Libertine O if installed
+python experiments/fig_forest_wide.py                # Figure 4; uses the font Linux Libertine O if installed
+python experiments/fig_map_wide.py                    # Figure 5; uses the font Linux Libertine O if installed
 ```
 
 One run (GPU), for example Phi-3-mini, Offloaded + code, seed 5, with the options of
